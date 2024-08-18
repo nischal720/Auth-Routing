@@ -11,20 +11,35 @@ const AppLayout = () => {
   const [isSidebar, setIsSidebar] = useState(true);
 
   return (
-    <>
-      <ColorModeContext.Provider value={colorMode}>
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
-          <div className="app">
-            <Sidebar isSidebar={isSidebar} />
-          </div>
-          <main style={{ maxHeight: "100%",overflowY:"auto" }} className="content">
+    <ColorModeContext.Provider value={colorMode}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <div style={{ display: "flex", height: "100vh" }}>
+          {isSidebar && (
+            <div style={{overflowY: "auto"}}>
+              <Sidebar isSidebar={isSidebar} />
+            </div>
+          )}
+
+          {/* Main Content Area */}
+          <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
             <Topbar setIsSidebar={setIsSidebar} />
-            <Outlet />
-          </main>
-        </ThemeProvider>
-      </ColorModeContext.Provider>
-    </>
+            <main
+              style={{
+                flex: 1,
+                overflowY: "auto",
+              }}
+              className="content"
+            >
+              <Outlet />
+            </main>
+            <footer style={{backgroundColor:"#000",color:"#fcfcfc"}}>
+              <div>This is Footer</div>
+            </footer>
+          </div>
+        </div>
+      </ThemeProvider>
+    </ColorModeContext.Provider>
   );
 };
 

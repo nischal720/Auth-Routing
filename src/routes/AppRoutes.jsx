@@ -16,17 +16,19 @@ const AppRoutes = () => {
             path="*"
             element={
               <PrivateRoute>
-                <AppLayout>
-                  {routes.map((route, index) => {
-                    return (
-                      <Route
-                        path={route.path}
-                        element={route.component}
-                        key={index + route.path}
-                      />
-                    );
-                  })}
-                </AppLayout>
+                <Routes>
+                  <Route path="/" element={<AppLayout />}>
+                    {routes.map((route, index) => {
+                      return (
+                        <Route
+                          path={route.path}
+                          element={route.component}
+                          key={index + route.path}
+                        />
+                      );
+                    })}
+                  </Route>
+                </Routes>
               </PrivateRoute>
             }
           />
