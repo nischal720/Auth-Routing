@@ -1,3 +1,4 @@
+import { nanoid } from "nanoid";
 import { lazy } from "react";
 
 const Team = lazy(() => import("../scenes/team"));
@@ -9,11 +10,11 @@ const Geography = lazy(() => import("../scenes/geography"));
 
 const Dashboard = lazy(() => import("../scenes/dashboard"));
 export const routes = [
-  { path: "/", component: <Dashboard /> },
-  { path: "/team", component: <Team /> },
-  { path: "/contacts", component: <Contacts /> },
-  { path: "/invoices", component: <Invoices /> },
-  { path: "/form", component: <Form /> },
-  { path: "/faq", component: <FAQ /> },
-  { path: "/geography", component: <Geography /> },
+  { path: "/", component: <Dashboard />, id: nanoid() },
+  { path: "/team", component: <Team />, id: nanoid() },
+  { path: "/contacts", component: <Contacts />, id: nanoid() },
+  { path: "/invoices", component: <Invoices />, id: nanoid() },
+  { path: "/form", component: <Form />, id: nanoid() },
+  { path: "/faq", component: <FAQ />, id: nanoid() },
+  { path: "/geography", component: <Geography />, id: nanoid() },
 ];
