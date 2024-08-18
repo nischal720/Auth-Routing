@@ -10,7 +10,7 @@ function PrivateRoute({ children }) {
       setauth(true);
       navigate("/");
     }
-  }, [isValid,navigate]);
+  }, [isValid]);//eslint-disable-line
 
   return auth ? children : <Navigate to="/login" />;
 }
