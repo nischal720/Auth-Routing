@@ -3,10 +3,14 @@ import { ResponsiveChoropleth } from "@nivo/geo";
 import { geoFeatures } from "../data/mockGeoFeatures";
 import { tokens } from "../theme";
 import { mockGeographyData as data } from "../data/mockData";
+import { axiosInstance } from "../axios/axiosInterceptor";
 
 const GeographyChart = ({ isDashboard = false }) => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
+  // const data = axiosInstance.get("path","params").then((res)=> "response").catch((err=> "error haru ")).finally(()=> "aru xa vane ata") //get
+  // const post = axiosInstance.post("path","body").then((res)=> "response").catch((err=> "error haru ")).finally(()=> "aru xa vane ata") //post
+
   return (
     <ResponsiveChoropleth
       data={data}

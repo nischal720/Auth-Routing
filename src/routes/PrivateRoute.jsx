@@ -3,14 +3,21 @@ import { Navigate, useNavigate } from "react-router-dom";
 
 function PrivateRoute({ children }) {
   const [auth, setauth] = useState(false);
-  const isValid = localStorage.getItem("isValid");
-  const navigate = useNavigate();
+  const token = localStorage.getItem("token")
+  const navigate = useNavigate()
+  console.log(token)
+
   useEffect(() => {
-    if (isValid) {
-      setauth(true);
-      navigate("/");
+    if(token){
+      setauth(true)
+      navigate("/")
+    }else {
+      navigate("/login")
+      
     }
-  }, [isValid]);//eslint-disable-line
+  }, [token])
+  
+console.log(auth)
 
   return auth ? children : <Navigate to="/login" />;
 }

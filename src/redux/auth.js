@@ -36,13 +36,14 @@ export const auth = (email, password, navigate) => {
     };
 
     axiosInstance
-      .post("/login", authData)
+      .post("/public/authenticate", authData)
       .then((response) => {
         axiosInstance.defaults.headers["Access-Control-Allow-Origin"] = "*";
-        const token = response.data.token;
-        const user = jwtDecode(token);
-        dispatch(authSuccess(token, user));
+        const token = response.data?.token;
+        const userRole  = response.data?.role
+        dispatch(authSuccess(token, userRole));
         window.localStorage.setItem("token", token);
+        window.localStorage.setItem("userRole", userRole);
         navigate("/");
       })
       .catch((err) => {
