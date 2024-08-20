@@ -13,16 +13,17 @@ axiosInstance.interceptors.request.use(
       const authDataString = localStorage.getItem("auth");
       const authData = JSON.parse(authDataString);
       let token = authData?.authToken;
-      if (token) {
-        if (!checkIfExpired(token)) {
-          config.headers.Authorization = `Bearer ${token}`;
-        }
+
+      if (token && !checkIfExpired(token)) {
+        config.headers.Authorization = `Bearer ${token}`;
       }
+      
       // Initialize retry count if not already present
       config.__retryCount = config.__retryCount || 0;
       return config;
     } catch (err) {
-      console.log(err);
+      console.error("Error in request interceptor:", err);
+      return Promise.reject(err); // Ensure the error is properly propagated
     }
   },
   (err) => {
@@ -31,19 +32,22 @@ axiosInstance.interceptors.request.use(
 );
 
 export const checkIfExpired = (token) => {
-  if (token && jwtDecode(token)) {
+  try {
     const decoded = jwtDecode(token);
-    const exp = decoded.exp;
-    const iat = decoded.iat;
-    const now = new Date();
-    if (now.getTime() > exp * 1000) {
-      return true;
+    const now = new Date().getTime();
+
+    if (now > decoded.exp * 1000) {
+      return true; // Token is expired
     }
-    if (now.getTime() < iat * 1000 - 60000) {
+
+    if (now < decoded.iat * 1000 - 60000) {
       alert("Wrong System Time \n Please correct your system time");
       return true;
     }
+
     return false;
+  } catch (error) {
+    console.error("Error in checkIfExpired:", error);
+    return true; // Assume expired if decoding fails
   }
-  return true;
 };

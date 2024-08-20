@@ -2,16 +2,16 @@ import React, { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./PrivateRoute";
 
-import Login from "../scenes/login";
 import { routes } from "./routes";
 import AppLayout from "../layout/AppLayout";
+import LoginPage from "../pages/auth/login/LoginPage";
 
 const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Suspense fallback={<h1>...Loading</h1>}>
         <Routes>
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route
             path="*"
             element={
