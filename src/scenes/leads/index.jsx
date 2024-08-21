@@ -1,16 +1,39 @@
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import { tokens } from "../../theme";
 import Header from "../../components/Header";
 import { useTheme } from "@mui/material";
 import { axiosInstance } from "../../axios/axiosInterceptor";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import CardBox from "../../components/card/CardBox";
+import KeepMountedModal from "../../components/modal/KeepMountedModal";
 
 const Contacts = () => {
   const theme = useTheme();
   const colors = tokens(theme.palette.mode);
 
   const [data, setData] = useState([]);
+
+
+  const [leadData, setLeadData] = React.useState({
+    name: '',
+    email: '',
+    contactNumber: '',
+    address: '',
+    designation: '',
+    existingSoftware: '',
+    introducedOn: '',
+    landLineNumber: '',
+    leadStatus: '',
+    marketingStatus: '',
+    url: '',
+    totalBranch: '',
+  });
+
+  const handleSave = (updatedLead) => {
+    // Handle the save or update logic here
+    console.log(updatedLead);
+  };
 
   const columns = [
     { field: "id", headerName: "ID", flex: 0.5 },
@@ -60,7 +83,7 @@ const Contacts = () => {
       field: "url",
       headerName: "URL",
       flex: 1,
-    },
+    }
   ];
 
   useEffect(() => {
@@ -142,11 +165,18 @@ const Contacts = () => {
           },
         }}
       >
+        <Button variant="contained" color="secondary">
+        <KeepMountedModal leadData={leadData} onSave={handleSave} />
+        </Button>
+
+
         <DataGrid
           rows={data} // Use the fetched data
           columns={columns}
           components={{ Toolbar: GridToolbar }}
         />
+        {/* <CardBox data={data} /> */}
+        hello
       </Box>
     </Box>
   );
