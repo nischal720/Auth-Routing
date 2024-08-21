@@ -1,0 +1,69 @@
+import { Delete, Edit } from "@mui/icons-material";
+import { Box, IconButton, Tooltip } from "@mui/material";
+import {
+  MaterialReactTable,
+  useMaterialReactTable,
+} from "material-react-table";
+import { useCallback } from "react";
+
+const CustomTable = (props) => {
+  const {
+    columns,
+    data,
+    enableBottomToolbar,
+    enableStickyHeader,
+    enableStickyFooter,
+    enablePagination,
+    deteleIconEnable,
+    editIconEnable,
+    enableEdit,
+    rowsPerPage,
+  } = props;
+  const handleDeleteRow = useCallback((row) => {
+    if (props.handleDeleteRow) {
+      props.handleDeleteRow(row);
+    }
+  }, []);
+
+  const handleEditRow = useCallback((row) => {
+    if (props.edit && props.handleEdit) props.handleEdit(row);
+  }, []);
+
+  const table = useMaterialReactTable({
+    columns: columns,
+    data: data,
+    enableBottomToolbar: enableBottomToolbar,
+    enableStickyHeader: true || enableStickyHeader,
+    enableEditing: enableEdit,
+    enableStickyFooter: enableStickyFooter,
+    enablePagination: enablePagination,
+    muiTableContainerProps: { sx: { maxHeight: "400px" } },
+    muiTablePaginationProps: {
+      rowsPerPageOptions: [5, 10, 20, 100] || rowsPerPage,
+    },
+    renderRowActions: ({ row, table }) => {
+      return (
+        <Box sx={{ display: "flex", gap: "0.1rem" }}>
+          {editIconEnable && (
+            <Tooltip arrow placement="left" title="Edit">
+              <IconButton onClick={() => handleEditRow(row)}>
+                <Edit />
+              </IconButton>
+            </Tooltip>
+          )}
+          {deteleIconEnable && (
+            <Tooltip arrow placement="right" title="Delete">
+              <IconButton color="error" onClick={() => handleDeleteRow(row)}>
+                <Delete />
+              </IconButton>
+            </Tooltip>
+          )}
+        </Box>
+      );
+    },
+  });
+
+  return <MaterialReactTable table={table} />;
+};
+
+export default CustomTable;
