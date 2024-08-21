@@ -6,17 +6,17 @@ function PrivateRoute({ children }) {
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (token) {
-      setauth(true);
-      navigate("/");
-    } else {
-      navigate("/login");
-    }
-  }, [token]);
+  // useEffect(() => {
+  //   if (token) {
+  //     setauth(true);
+  //     navigate("/");
+  //   } else {
+  //     navigate("/login");
+  //   }
+  // }, [token]);
 
 
-  return auth ? children : <Navigate to="/login" />;
+  return !auth ? children : <Navigate to="/login" />;
 }
 
 export default PrivateRoute;

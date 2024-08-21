@@ -4,6 +4,7 @@ import { tokens } from "../../theme";
 import Header from "../../components/Header";
 import { useEffect, useState } from "react";
 import { axiosInstance } from "../../axios/axiosInterceptor";
+import CustomTable from "../../Resuable/customTable/CustomTable";
 
 const Invoices = () => {
   const theme = useTheme();
@@ -11,57 +12,74 @@ const Invoices = () => {
   const [data, setData] = useState([]);
 
   const columns = [
-    { field: "id", headerName: "ID" },
+    { accessorKey: "id", header: "ID", id: 1 },
     {
-      field: "channelPartnerName",
-      headerName: "Channel Partner Name",
+      accessorKey: "channelPartnerName",
+      header: "Channel Partner Name",
       flex: 1,
       cellClassName: "name-column--cell",
+      id: 2,
     },
     {
-      field: "contactNumber",
-      headerName: "Contact Number",
+      accessorKey: "contactNumber",
+      header: "Contact Number",
       flex: 1,
+      id: 3,
     },
     {
-      field: "email",
-      headerName: "Email",
+      accessorKey: "email",
+      header: "Email",
       flex: 1,
+      id: 4,
     },
     {
-      field: "address",
-      headerName: "Address",
+      accessorKey: "address",
+      header: "Address",
       flex: 1,
+      id: 5,
+
     },
     {
-      field: "city",
-      headerName: "City",
+      accessorKey: "city",
+      header: "City",
       flex: 1,
+      id: 6,
+
     },
     {
-      field: "state",
-      headerName: "State",
+      accessorKey: "state",
+      header: "State",
       flex: 1,
+      id: 7,
+
     },
     {
-      field: "country",
-      headerName: "Country",
+      accessorKey: "country",
+      header: "Country",
       flex: 1,
+      id: 8,
+
     },
     {
-      field: "url",
-      headerName: "URL",
+      accessorKey: "url",
+      header: "URL",
       flex: 1,
+      id: 9,
+
     },
     {
-      field: "cellNumber",
-      headerName: "Cell Number",
-      flex: 1,
+      accessorKey: "cellNumber",
+      header: "Cell Number",
+      id: 10,
+
     },
     {
-      field: "vat",
-      headerName: "VAT",
+      
+      accessorKey: "vat",
+      header: "VAT",
       flex: 1,
+      id: 11,
+
     },
   ];
 
@@ -137,12 +155,13 @@ const Invoices = () => {
           },
         }}
       >
-        <DataGrid
+        {/* <DataGrid
           checkboxSelection
           rows={data} // Use the fetched data
           columns={columns}
           components={{ Toolbar: GridToolbar }}
-        />
+        /> */}
+        <CustomTable columns={columns} data={data} />
       </Box>
     </Box>
   );

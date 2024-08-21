@@ -5,6 +5,7 @@ import {
   useMaterialReactTable,
 } from "material-react-table";
 import { useCallback } from "react";
+import "./CustomTable.css";
 
 const CustomTable = (props) => {
   const {
@@ -37,9 +38,16 @@ const CustomTable = (props) => {
     enableEditing: enableEdit,
     enableStickyFooter: enableStickyFooter,
     enablePagination: enablePagination,
-    muiTableContainerProps: { sx: { maxHeight: "400px" } },
+    muiTableContainerProps: { sx: { maxHeight: "400px", maxWidth: "100%" } },
     muiTablePaginationProps: {
       rowsPerPageOptions: [5, 10, 20, 100] || rowsPerPage,
+    },
+    initialState: {
+      density: props?.density || "compact",
+      pagination: {
+        pageSize: props?.pageSize || 100, // Set default page size to 5
+        pageIndex: 0,
+      },
     },
     renderRowActions: ({ row, table }) => {
       return (
