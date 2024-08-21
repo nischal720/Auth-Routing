@@ -34,7 +34,7 @@ const AppLayout = () => {
               <Outlet />
             </main>
             <footer style={{backgroundColor:"#000",color:"#fcfcfc"}}>
-              <div>This is Footer</div>
+              {/* <div>This is Footer</div> */}
             </footer>
           </div>
         </div>

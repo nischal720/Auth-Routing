@@ -8,15 +8,50 @@ export const axiosInstance = Axios.create({
   baseURL: BASEURL,
 });
 
+// axiosInstance.interceptors.request.use(
+//   async (config) => {
+//     try {
+//       const authDataString = localStorage.getItem("token");
+//       console.log("authDataString", authDataString)
+//       const authData = JSON.parse(authDataString);
+//       console.log("authData", authData)
+//       let token = authData?.authToken;
+//       console.log("token", token)
+
+//       if (token && !checkIfExpired(token)) {
+//         config.headers.Authorization = `Bearer ${token}`;
+//       }
+
+//       // Initialize retry count if not already present
+//       config.__retryCount = config.__retryCount || 0;
+//       return config;
+//     } catch (err) {
+//       console.error("Error in request interceptor:", err);
+//       return Promise.reject(err); // Ensure the error is properly propagated
+//     }
+//   },
+//   (err) => {
+//     return Promise.reject(err);
+//   }
+// );
+
 axiosInstance.interceptors.request.use(
   async (config) => {
     try {
-      const authDataString = localStorage.getItem("auth");
-      const authData = JSON.parse(authDataString);
-      let token = authData?.authToken;
+      const authDataString = localStorage.getItem('token');
+      
+      if (!authDataString) {
+        console.warn("No auth data found in localStorage");
+        return config;
+      }
+
+     
+      const token = authDataString; 
 
       if (token && !checkIfExpired(token)) {
         config.headers.Authorization = `Bearer ${token}`;
+      } else {
+        console.error("Interceptor: Token is expired or invalid");
       }
 
       // Initialize retry count if not already present
@@ -24,10 +59,11 @@ axiosInstance.interceptors.request.use(
       return config;
     } catch (err) {
       console.error("Error in request interceptor:", err);
-      return Promise.reject(err); // Ensure the error is properly propagated
+      return Promise.reject(err);
     }
   },
   (err) => {
+    console.error("Request interceptor error:", err);
     return Promise.reject(err);
   }
 );
