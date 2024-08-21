@@ -1,7 +1,6 @@
 import Axios from "axios";
 import { getBaseUrl } from "../utility/getBaseURL";
 import { jwtDecode } from "jwt-decode";
-import { logout } from "../utility/logout";
 
 const BASEURL = getBaseUrl();
 
@@ -18,10 +17,8 @@ axiosInstance.interceptors.request.use(
 
       if (token && !checkIfExpired(token)) {
         config.headers.Authorization = `Bearer ${token}`;
-      }else{
-        logout()
       }
-      
+
       // Initialize retry count if not already present
       config.__retryCount = config.__retryCount || 0;
       return config;

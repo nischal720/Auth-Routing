@@ -1,8 +1,8 @@
 import { useFormik } from "formik";
 import { useDispatch } from "react-redux";
-import { auth } from "../../../redux/auth";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
+import { auth } from "../../../redux/actions/auth/auth";
 
 const loginSchema = Yup.object().shape({
   email: Yup.string().email("Enter valid email address").required("Required"),
@@ -18,8 +18,12 @@ export const useLoginForm = () => {
       password: "",
     },
     validationSchema: loginSchema,
+    enableReinitialize: true,
+
     onSubmit: (values) => {
-      dispatch(auth(values.email, values.password, navigate));
+      if (values.email && values.password) {
+        dispatch(auth(values.email, values.password, navigate));
+      }
     },
   });
 

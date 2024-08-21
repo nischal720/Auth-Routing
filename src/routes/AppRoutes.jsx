@@ -1,10 +1,9 @@
-import React, { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import PrivateRoute from "./PrivateRoute";
-
-import { routes } from "./routes";
 import AppLayout from "../layout/AppLayout";
 import LoginPage from "../pages/auth/login/LoginPage";
+import { routes } from "./routes";
+import { Suspense } from "react";
 
 const AppRoutes = () => {
   return (
@@ -18,15 +17,13 @@ const AppRoutes = () => {
               <PrivateRoute>
                 <Routes>
                   <Route path="/" element={<AppLayout />}>
-                    {routes.map((route, index) => {
-                      return (
-                        <Route
-                          path={route.path}
-                          element={route.component}
-                          key={index + route.path}
-                        />
-                      );
-                    })}
+                    {routes.map((route, index) => (
+                      <Route
+                        path={route.path}
+                        element={route.component}
+                        key={index + route.path}
+                      />
+                    ))}
                   </Route>
                 </Routes>
               </PrivateRoute>

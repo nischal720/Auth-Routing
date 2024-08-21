@@ -2,12 +2,19 @@ import * as React from "react";
 import { useState } from "react";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
-import { Avatar, Button, Link, Typography } from "@mui/material";
+import {
+  Avatar,
+  Button,
+  CircularProgress,
+  Link,
+  Typography,
+} from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 
 import LocationCityIcon from "@mui/icons-material/LocationCity";
 import { useLoginForm } from "./useLoginForm";
 import RenderForm from "../../../Resuable/RenderForm";
+import { useSelector } from "react-redux";
 
 const fields = [
   { label: "Email", name: "email", type: "email", col: 12, required: true },
@@ -22,7 +29,7 @@ const fields = [
 
 const LoginPage = () => {
   const { formik } = useLoginForm();
-  const [rememberMe, setRememberMe] = useState(false);
+  const loading = useSelector((state) => state.auth.loading);
 
   const paperStyle = {
     height: "auto",
@@ -73,10 +80,18 @@ const LoginPage = () => {
               style={btnstyle}
               color="primary"
               variant="contained"
-              onClick={formik.handleSubmit}
+              onClick={() => formik.submitForm()}
+              disabled={Boolean(loading)}
               fullWidth
             >
-              Login
+              {loading ? (
+                <div>
+                  <CircularProgress color="inherit" size={16} sx={{ mr: 1 }} />
+                  Loading...
+                </div>
+              ) : (
+                "Login"
+              )}
             </Button>
             <Typography align="center" style={{ marginTop: "10px" }}>
               <Link href="#">Forgot Password?</Link>
