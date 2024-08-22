@@ -1,10 +1,11 @@
-import { Box, Typography, useTheme } from "@mui/material";
-import { DataGrid, GridToolbar } from "@mui/x-data-grid";
+import { Box, useTheme } from "@mui/material";
 import { tokens } from "../../theme";
 import Header from "../../components/Header";
 import { useEffect, useState } from "react";
 import { axiosInstance } from "../../axios/axiosInterceptor";
 import CustomTable from "../../Resuable/customTable/CustomTable";
+import toast from "react-hot-toast";
+import { getErrorMessage } from "../../utility/getErrorMessage";
 
 const Invoices = () => {
   const theme = useTheme();
@@ -12,56 +13,56 @@ const Invoices = () => {
   const [data, setData] = useState([]);
 
   const columns = [
-    { accessorKey: "id", header: "ID", id: 1, size: 10 },
+    { accessorKey: "id", header: "ID", id: 1, size: 100 },
     {
       accessorKey: "channelPartnerName",
       header: "Channel Partner Name",
       flex: 1,
       cellClassName: "name-column--cell",
       id: 2,
-      size: 50,
+      size: 120,
     },
     {
       accessorKey: "contactNumber",
       header: "Contact Number",
       flex: 1,
       id: 3,
-      size: 50,
+      size: 120,
     },
     {
       accessorKey: "email",
       header: "Email",
       flex: 1,
       id: 4,
-      size: 50,
+      size: 120,
     },
     {
       accessorKey: "address",
       header: "Address",
       flex: 1,
       id: 5,
-      size: 50,
+      size: 120,
     },
     {
       accessorKey: "city",
       header: "City",
       flex: 1,
       id: 6,
-      size: 50,
+      size: 120,
     },
     {
       accessorKey: "state",
       header: "State",
       flex: 1,
       id: 7,
-      size: 50,
+      size: 100,
     },
     {
       accessorKey: "country",
       header: "Country",
       flex: 1,
       id: 8,
-      size: 50,
+      size: 120,
     },
     {
       accessorKey: "url",
@@ -89,9 +90,7 @@ const Invoices = () => {
     const fetchData = async () => {
       try {
         const response = await axiosInstance.get("/api/channelpartner");
-        console.log("Data fetched:", response.data);
 
-        // Map the response to the structure expected by DataGrid
         const formattedData = response.data.detail.content.map((item) => ({
           id: item.id,
           channelPartnerName: item.channelPartnerName,
@@ -105,20 +104,10 @@ const Invoices = () => {
           cellNumber: item.cellNumber,
           vat: item.vat,
         }));
-
+        toast.success("Success");
         setData(formattedData); // Update state with the formatted data
       } catch (error) {
-        console.error("Error fetching data:", error.message);
-        if (error.response) {
-          console.error("Response data:", error.response.data);
-          console.error("Response status:", error.response.status);
-          console.error("Response headers:", error.response.headers);
-        } else if (error.request) {
-          console.error("Request data:", error.request);
-        } else {
-          console.error("Error message:", error.message);
-        }
-        console.error("Error config:", error.config);
+        toast.error(getErrorMessage(error));
       }
     };
 
@@ -185,7 +174,13 @@ const Invoices = () => {
           },
         }}
       >
-        <CustomTable columns={columns} data={staticData} handleEdit={(rows)=> alert(JSON.stringify(rows))} enableEdit editIconEnable />
+        <CustomTable
+          columns={columns}
+          data={staticData}
+          handleEdit={(rows) => alert(JSON.stringify(rows))}
+          enableEdit
+          editIconEnable
+        />
       </Box>
     </Box>
   );
