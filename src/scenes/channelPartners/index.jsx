@@ -12,74 +12,76 @@ const Invoices = () => {
   const [data, setData] = useState([]);
 
   const columns = [
-    { accessorKey: "id", header: "ID", id: 1 },
+    { accessorKey: "id", header: "ID", id: 1, size: 10 },
     {
       accessorKey: "channelPartnerName",
       header: "Channel Partner Name",
       flex: 1,
       cellClassName: "name-column--cell",
       id: 2,
+      size: 50,
     },
     {
       accessorKey: "contactNumber",
       header: "Contact Number",
       flex: 1,
       id: 3,
+      size: 50,
     },
     {
       accessorKey: "email",
       header: "Email",
       flex: 1,
       id: 4,
+      size: 50,
     },
     {
       accessorKey: "address",
       header: "Address",
       flex: 1,
       id: 5,
-
+      size: 50,
     },
     {
       accessorKey: "city",
       header: "City",
       flex: 1,
       id: 6,
-
+      size: 50,
     },
     {
       accessorKey: "state",
       header: "State",
       flex: 1,
       id: 7,
-
+      size: 50,
     },
     {
       accessorKey: "country",
       header: "Country",
       flex: 1,
       id: 8,
-
+      size: 50,
     },
     {
       accessorKey: "url",
       header: "URL",
       flex: 1,
       id: 9,
-
+      size: 50,
     },
     {
       accessorKey: "cellNumber",
       header: "Cell Number",
       id: 10,
-
+      size: 50,
     },
     {
-      
       accessorKey: "vat",
       header: "VAT",
       flex: 1,
       id: 11,
-
+      size: 50,
     },
   ];
 
@@ -123,6 +125,34 @@ const Invoices = () => {
     fetchData();
   }, []);
 
+  const staticData = [
+    {
+      id: 1,
+      channelPartnerName: "Partner A",
+      contactNumber: "123-456-7890",
+      email: "partnerA@example.com",
+      address: "123 Main St",
+      city: "City A",
+      state: "State A",
+      country: "Country A",
+      url: "https://partnerA.com",
+      cellNumber: "987-654-3210",
+      vat: "VAT123",
+    },
+    {
+      id: 2,
+      channelPartnerName: "Partner B",
+      contactNumber: "234-567-8901",
+      email: "partnerB@example.com",
+      address: "456 Oak St",
+      city: "City B",
+      state: "State B",
+      country: "Country B",
+      url: "https://partnerB.com",
+      cellNumber: "876-543-2109",
+      vat: "VAT456",
+    },
+  ];
   return (
     <Box m="20px">
       <Header title="Channel Partners" subtitle="List of Channel Partners" />
@@ -155,13 +185,7 @@ const Invoices = () => {
           },
         }}
       >
-        {/* <DataGrid
-          checkboxSelection
-          rows={data} // Use the fetched data
-          columns={columns}
-          components={{ Toolbar: GridToolbar }}
-        /> */}
-        <CustomTable columns={columns} data={data} />
+        <CustomTable columns={columns} data={staticData} handleEdit={(rows)=> alert(JSON.stringify(rows))} enableEdit editIconEnable />
       </Box>
     </Box>
   );

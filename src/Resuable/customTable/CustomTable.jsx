@@ -27,7 +27,8 @@ const CustomTable = (props) => {
   }, []);
 
   const handleEditRow = useCallback((row) => {
-    if (props.edit && props.handleEdit) props.handleEdit(row);
+    props.handleEdit(row);
+    console.log(row)
   }, []);
 
   const table = useMaterialReactTable({
@@ -42,6 +43,8 @@ const CustomTable = (props) => {
     muiTablePaginationProps: {
       rowsPerPageOptions: [5, 10, 20, 100] || rowsPerPage,
     },
+    enableColumnResizing: false,
+
     initialState: {
       density: props?.density || "compact",
       pagination: {
@@ -54,14 +57,17 @@ const CustomTable = (props) => {
         <Box sx={{ display: "flex", gap: "0.1rem" }}>
           {editIconEnable && (
             <Tooltip arrow placement="left" title="Edit">
-              <IconButton onClick={() => handleEditRow(row)}>
+              <IconButton onClick={() => handleEditRow(row.original)}>
                 <Edit />
               </IconButton>
             </Tooltip>
           )}
           {deteleIconEnable && (
             <Tooltip arrow placement="right" title="Delete">
-              <IconButton color="error" onClick={() => handleDeleteRow(row)}>
+              <IconButton
+                color="error"
+                onClick={() => handleDeleteRow(row.original)}
+              >
                 <Delete />
               </IconButton>
             </Tooltip>
